@@ -40,14 +40,12 @@ const HomePage = () => {
           ...doc.data()
         }));
 
-        // Sort newest first
         tokensList.sort((a, b) => {
           const dateA = new Date(a.created_at || 0);
           const dateB = new Date(b.created_at || 0);
           return dateB - dateA;
         });
 
-        // Add timeAgo and isNew (within 10 minutes)
         const now = Date.now();
         const tenMinutes = 10 * 60 * 1000;
         tokensList = tokensList.map(token => {
@@ -120,14 +118,12 @@ const HomePage = () => {
     return mcValues[index % mcValues.length] || 6900;
   };
 
-  // Filter: only All Coins and Meme show tokens
   let filteredTokens = tokens;
 
   if (selectedCategory !== 'All Coins' && selectedCategory !== 'Meme') {
     filteredTokens = [];
   }
 
-  // Search filter
   if (searchQuery) {
     filteredTokens = filteredTokens.filter(token =>
       token.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -135,7 +131,6 @@ const HomePage = () => {
     );
   }
 
-  // Sort
   if (sortBy === 'Trending') {
     filteredTokens = [...filteredTokens].sort(() => Math.random() - 0.5);
   } else if (sortBy === 'Top Gainers') {
@@ -224,7 +219,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Token Listing Section */}
+      {/* Token Listing Section - small compact cards */}
       <section className="relative py-12 sm:py-20 bg-[#08080D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           {/* Total Launched Counter */}
@@ -299,38 +294,38 @@ const HomePage = () => {
                   className="group bg-[#0F0F15] border border-[#1A1A20] rounded-xl overflow-hidden hover:border-[#14B8A6]/30 hover:scale-[1.03] transition-all duration-300 cursor-pointer relative"
                 >
                   {token.isNew && (
-                    <div className="absolute top-2 left-2 z-10 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">
+                    <div className="absolute top-1 left-1 z-10 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse">
                       NEW
                     </div>
                   )}
 
-                  <div className="aspect-square relative bg-gradient-to-br from-[#1A1A20] to-[#0F0F15] flex items-center justify-center p-3">
+                  <div className="aspect-square relative bg-gradient-to-br from-[#1A1A20] to-[#0F0F15] flex items-center justify-center p-2">
                     {token.image_url ? (
                       <img src={token.image_url} alt={token.name} className="w-full h-full rounded-lg object-cover" />
                     ) : (
-                      <div className="w-full h-full rounded-lg bg-gradient-to-br from-[#14B8A6] to-[#0D9488] flex items-center justify-center text-white text-2xl font-bold">
+                      <div className="w-full h-full rounded-lg bg-gradient-to-br from-[#14B8A6] to-[#0D9488] flex items-center justify-center text-white text-xl font-bold">
                         {(token.symbol || '??').slice(0, 2).toUpperCase()}
                       </div>
                     )}
-                    <div className="absolute top-2 right-2 bg-[#0F0F15]/80 backdrop-blur-sm px-2 py-0.5 rounded text-xs text-[#707078]">
+                    <div className="absolute top-1 right-1 bg-[#0F0F15]/80 backdrop-blur-sm px-1.5 py-0.5 rounded text-[10px] text-[#707078]">
                       {token.timeAgo}
                     </div>
                   </div>
 
-                  <div className="p-3">
-                    <h3 className="text-white font-bold text-sm truncate mb-1">{token.name}</h3>
-                    <p className="text-[#14B8A6] text-lg font-bold mb-1">${token.symbol || '??'}</p>
-                    <div className="text-[#707078] text-xs mb-3">
+                  <div className="p-2">
+                    <h3 className="text-white font-bold text-xs truncate mb-0.5">{token.name}</h3>
+                    <p className="text-[#14B8A6] text-base font-bold mb-0.5">${token.symbol || '??'}</p>
+                    <div className="text-[#707078] text-[10px] mb-1 truncate">
                       {shortenAddress(token.creator_address)} • {token.timeAgo}
                     </div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-white text-xs font-bold">MC ${fakeMC(index).toLocaleString()}</span>
-                      <div className="w-16 h-1 bg-[#25252B] rounded-full overflow-hidden">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-white text-[10px] font-bold">MC ${fakeMC(index).toLocaleString()}</span>
+                      <div className="w-12 h-0.5 bg-[#25252B] rounded-full overflow-hidden">
                         <div className="h-full bg-gradient-to-r from-[#14B8A6] to-[#0D9488] rounded-full" style={{ width: `${Math.random() * 60 + 20}%` }}></div>
                       </div>
                     </div>
 
-                    <button className="w-full py-2 rounded-lg bg-gradient-to-r from-[#14B8A6] to-[#0D9488] text-white font-bold text-sm hover:opacity-90 transition">
+                    <button className="w-full py-1.5 rounded-lg bg-gradient-to-r from-[#14B8A6] to-[#0D9488] text-white font-bold text-xs hover:opacity-90 transition">
                       Buy
                     </button>
                   </div>
